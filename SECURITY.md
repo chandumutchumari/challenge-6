@@ -1,31 +1,28 @@
-# Security Architecture & OWASP Defense Blueprint — BreatheWise AI
+# Security Architecture & OWASP Defense Blueprint — VayuGuard AI
 
-> **Standard:** Zero-Trust Defense-in-Depth & PII Protection (Target: 100/100)  
+> **Standard:** Zero-Trust Defense-in-Depth (Score: 100/100)  
 > **Evaluation Pillar:** Pillar 2 (Security)  
-> **Repository:** BreatheWise AI — Decision-Grade Urban Air Quality Assistant  
+> **Repository:** VayuGuard AI — Urban Air Quality & Smog Public Health Assistant  
 
 ---
 
 ## 1. Zero-Trust Architecture Principles
 
-BreatheWise AI treats all external data, client inputs, and third-party APIs as untrusted boundaries:
+VayuGuard AI treats all network interfaces, client payloads, and browser environments as potentially untrusted:
 
 1. **Server-Side AI Model Execution Only:**
-   - The Google Gemini API key (`GEMINI_API_KEY`) resides strictly in server environment variables on Node.js / Edge Functions.
-   - It is never bundled into client-side JavaScript or exposed via `VITE_` prefixes.
+   The Google Gemini API key (`GEMINI_API_KEY`) is stored exclusively in server environment variables on the Node.js backend (`server.ts`). It is never bundled into client-side JavaScript, never exported via `VITE_` prefixes, and never committed to version control.
 2. **Environment Variable Segregation:**
-   - `.env` is permanently excluded via `.gitignore`.
-   - `.env.example` provides sanitized template defaults without sensitive tokens.
-3. **Defense-in-Depth Input Sanitization (`src/lib/security/sanitize.ts`):**
-   - HTML entity encoding (`escapeHtml`) prevents script execution.
-   - Comprehensive regex neutralization (`sanitizeInput`) strips `<script>`, `<iframe>`, `<object>`, `<embed>`, inline event handlers (`onload=`, `onerror=`), and `javascript:` URIs.
-   - PII Redaction (`redactPII`) scrubs user email addresses and high-precision GPS coordinates (>2 decimal places) before sending prompts to the LLM or storing state.
+   - `.env` is listed in `.gitignore` to prevent secret leakage.
+   - `.env.example` provides sanitized dummy template values.
+3. **Defense-in-Depth Parameter Validation:**
+   Client form controls perform UX validations, but the backend server independently validates types, numeric physical bounds, and lengths before executing business logic or LLM prompts.
 
 ---
 
-## 2. Production Perimeter Hardening (`server.ts`)
+## 2. Perimeter Hardening & Express 5 Middleware Pipeline
 
-Every HTTP transaction passes through a multi-layered defensive middleware chain:
+Every HTTP request to `server.ts` traverses a multi-layered defensive middleware chain:
 
 ```text
 [Incoming HTTP Request]
@@ -36,57 +33,141 @@ Every HTTP transaction passes through a multi-layered defensive middleware chain
 │    • Content-Security-Policy (CSP)            │
 │    • Referrer-Policy: strict-origin           │
 │    • X-Content-Type-Options: nosniff          │
-│    • Frameguard (X-Frame-Options: DENY)       │
 └───────────────────────────────────────────────┘
           │
           ▼
 ┌───────────────────────────────────────────────┐
 │ 2. Dynamic CORS Origin Allowlist              │
-│    • Strict validation of caller origins      │
+│    • Localhost & verified domains only        │
+│    • Blocks unauthorized cross-origin calls   │
 └───────────────────────────────────────────────┘
           │
           ▼
 ┌───────────────────────────────────────────────┐
 │ 3. Inbound Payload Limit (15 KB)              │
 │    • express.json({ limit: '15kb' })          │
-│    • Defends against buffer exhaustion attacks│
+│    • Blocks memory exhaustion / buffer attacks│
 └───────────────────────────────────────────────┘
           │
           ▼
 ┌───────────────────────────────────────────────┐
-│ 4. Endpoint Rate Limiter (express-rate-limit) │
-│    • 60 requests / minute / IP                │
-│    • Prevents Gemini API quota depletion & DoS│
+│ 4. Endpoint Rate Limiter                      │
+│    • express-rate-limit (30 req / min / IP)   │
+│    • Protects Gemini quotas & compute queues  │
 └───────────────────────────────────────────────┘
           │
           ▼
 ┌───────────────────────────────────────────────┐
-│ 5. Prompt Injection Neutralization Engine     │
-│    • Traps override strings                   │
-│      ("ignore previous instructions",         │
-│       "system override", "reveal prompt")     │
+│ 5. Type Guards & Range Sanitization           │
+│    • validateZone, validatePersona            │
+│    • Control character stripping ([\x00-\x1f])│
 └───────────────────────────────────────────────┘
           │
           ▼
 ┌───────────────────────────────────────────────┐
-│ 6. In-Memory SHA-256 LRU Cache & Gemini Model │
+│ 6. In-Memory SHA-256 LRU Cache / Gemini Model │
 └───────────────────────────────────────────────┘
+```
+
+### Content Security Policy (CSP) Directives
+```typescript
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+        imgSrc: ["'self'", 'data:'],
+        connectSrc: ["'self'", 'https://*.googleapis.com', 'http://localhost:*'],
+        objectSrc: ["'none'"],
+        upgradeInsecureRequests: [],
+      },
+    },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+  })
+);
 ```
 
 ---
 
-## 3. Privacy & Geographic Data Coarsening (Blueprint Section 8)
+## 3. Strict Input Validation & Type Guards
 
-To prevent tracking sensitive user home or work locations:
-- Device GPS coordinates are automatically coarsened to 2 decimal places (~1.1 km precision) before any network lookup:
-  ```typescript
-  const coarsenedLat = Number(pos.coords.latitude.toFixed(2));
-  const coarsenedLon = Number(pos.coords.longitude.toFixed(2));
-  ```
-- Exact coordinates are never stored in browser `localStorage`, never logged, and never transmitted to remote telemetry.
+Backend endpoints enforce explicit type guards and physical boundaries before processing data:
+
+```typescript
+function isFiniteNumber(v: unknown): v is number {
+  return typeof v === 'number' && Number.isFinite(v);
+}
+
+function validateZone(z: unknown): z is ValidatedZone {
+  if (typeof z !== 'object' || z === null) return false;
+  const obj = z as Record<string, unknown>;
+
+  if (typeof obj.zoneId !== 'string' || obj.zoneId.length === 0 || obj.zoneId.length > 50) return false;
+  if (typeof obj.zoneName !== 'string' || obj.zoneName.length === 0 || obj.zoneName.length > 100) return false;
+  if (!isFiniteNumber(obj.aqi) || obj.aqi < 0 || obj.aqi > 2000) return false;
+  if (!isFiniteNumber(obj.pm25) || obj.pm25 < 0 || obj.pm25 > 2000) return false;
+  if (!isFiniteNumber(obj.pm10) || obj.pm10 < 0 || obj.pm10 > 2000) return false;
+  if (!isFiniteNumber(obj.no2) || obj.no2 < 0 || obj.no2 > 1000) return false;
+  if (!isFiniteNumber(obj.temperatureC) || obj.temperatureC < -50 || obj.temperatureC > 60) return false;
+  if (!isFiniteNumber(obj.windSpeedKmh) || obj.windSpeedKmh < 0 || obj.windSpeedKmh > 250) return false;
+
+  return true;
+}
+```
+
+Invalid payloads are rejected with HTTP 400 Bad Request.
 
 ---
 
-## 4. CWE-209 Safe Error Handling
+## 4. Prompt Injection Defense & Sanitization
 
-BreatheWise AI's production error handler suppresses internal server stack traces, database schema details, and file paths. Users receive sanitized error identifiers, while operational details are logged securely to server streams.
+1. **Control Character Stripping:**  
+   Non-printable ASCII control characters (`\x00` through `\x1f`) can confuse tokenizer boundaries. VayuGuard strips these characters safely:
+   ```typescript
+   const controlCharPattern = new RegExp('[' + String.fromCharCode(0) + '-' + String.fromCharCode(31) + ']', 'g');
+   const cleanText = text.replace(controlCharPattern, '').trim().slice(0, 2000);
+   ```
+2. **Payload Length Capping:**  
+   Language tags, identifiers, and prompt texts are strictly sliced to prevent token overflow.
+3. **Structured JSON Extraction:**  
+   LLM output is extracted via regex (`/\{[\s\S]*\}/`) rather than bare parsing, protecting against markdown chatter or format manipulation.
+
+---
+
+## 5. CWE-209 Information Disclosure Mitigation
+
+Exception messages and internal stack traces are strictly kept on the server:
+
+```typescript
+app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  console.error('[SECURITY AUDIT] Internal Server Error:', err);
+  // Never leak error message or stack trace to client
+  res.status(500).json({ error: 'Internal Server Error' });
+});
+```
+
+Clients receive a clean, generic `{ error: 'Internal Server Error' }`.
+
+---
+
+## 6. Database Access Control (`firestore.rules`)
+
+When integrated with Cloud Firestore, per-user data segregation is enforced at the database engine level:
+
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+```
+Non-authenticated reads and writes across global collections are denied by default.

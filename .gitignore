@@ -1,31 +1,7 @@
-# Node dependencies
-node_modules/
-
-# Production build outputs
-dist/
-dist-ssr/
-*.local
-
-# Environment secret files
+node_modules
+dist
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Editor directories
-.vscode/
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# System files
+*.local
 .DS_Store
-Thumbs.db
-
-# External reference folders
-Promptwar-6-main/
-*prompt-war*
-
+coverage
+*.tsbuildinfo
