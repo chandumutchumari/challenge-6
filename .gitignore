@@ -24,3 +24,8 @@ dist-ssr/
 # System files
 .DS_Store
 Thumbs.db
+
+# External reference folders
+Promptwar-6-main/
+*prompt-war*
+
