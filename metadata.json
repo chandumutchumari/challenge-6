@@ -1,6 +1,6 @@
 {
-  "name": "vayuguard-ai",
-  "displayName": "VayuGuard AI — Urban Air Quality & Smog Public Health Assistant",
+  "name": "breathewise-ai",
+  "displayName": "BreatheWise AI — Urban Air Quality & Smog Public Health Assistant",
   "vertical": "Urban Air Quality & Public Health Resilience",
   "version": "1.0.0",
   "targetEvaluationScore": "600/600",

@@ -5,7 +5,7 @@
 
 export const TRANSLATIONS: Record<string, Record<string, string>> = {
   en: {
-    appTitle: 'VayuGuard AI',
+    appTitle: 'BreatheWise AI',
     appSubtitle: 'Urban Air Quality & Smog Public Health Assistant',
     tabDashboard: 'Air Telemetry',
     tabRoutine: 'Routine Optimizer',
@@ -28,7 +28,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     pledged: 'Pledged Active',
   },
   hi: {
-    appTitle: 'वायु-गार्ड एआई',
+    appTitle: 'ब्रीदवाइज़ एआई',
     appSubtitle: 'शहरी वायु गुणवत्ता एवं स्मॉग सार्वजनिक स्वास्थ्य सहायक',
     tabDashboard: 'वायु टेलीमेट्री',
     tabRoutine: 'दैनिक रूटीन अनुकूलक',
@@ -74,7 +74,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     pledged: 'مشارك بالتعهد',
   },
   es: {
-    appTitle: 'VayuGuard AI',
+    appTitle: 'BreatheWise AI',
     appSubtitle: 'Asistente de Calidad del Aire Urbano y Resiliencia ante el Esmog',
     tabDashboard: 'Telemetría del Aire',
     tabRoutine: 'Optimizador de Rutina',

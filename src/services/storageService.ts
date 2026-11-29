@@ -28,14 +28,14 @@ function safeParse<T>(raw: string | null, fallback: T): T {
 }
 
 const STORAGE_KEYS = {
-  ZONES: 'vayuguard_zones_v1',
-  SELECTED_ZONE: 'vayuguard_selected_zone_id_v1',
-  PERSONA: 'vayuguard_active_persona_v1',
-  ROUTINE: 'vayuguard_routine_plan_v1',
-  ROOMS: 'vayuguard_iaq_rooms_v1',
-  PLEDGES: 'vayuguard_community_pledges_v1',
-  LANGUAGE: 'vayuguard_language_v1',
-  ACCESSIBILITY_MODE: 'vayuguard_accessibility_mode_v1',
+  ZONES: 'breathewise_zones_v1',
+  SELECTED_ZONE: 'breathewise_selected_zone_id_v1',
+  PERSONA: 'breathewise_active_persona_v1',
+  ROUTINE: 'breathewise_routine_plan_v1',
+  ROOMS: 'breathewise_iaq_rooms_v1',
+  PLEDGES: 'breathewise_community_pledges_v1',
+  LANGUAGE: 'breathewise_language_v1',
+  ACCESSIBILITY_MODE: 'breathewise_accessibility_mode_v1',
 } as const;
 
 export const storageService = {

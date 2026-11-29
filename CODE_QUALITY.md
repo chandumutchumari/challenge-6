@@ -1,14 +1,14 @@
-# Code Quality Manifest — VayuGuard AI
+# Code Quality Manifest — BreatheWise AI
 
 > **Standard:** Elite Production-Grade Engineering (Score: 100/100)  
 > **Evaluation Pillar:** Pillar 1 (Code Quality)  
-> **Repository:** VayuGuard AI — Urban Air Quality & Smog Public Health Assistant  
+> **Repository:** BreatheWise AI — Urban Air Quality & Smog Public Health Assistant  
 
 ---
 
 ## 1. Architectural Layer Segregation
 
-VayuGuard AI enforces strict physical and conceptual layer segregation. Business logic, mathematical compute, state management, I/O, and UI presentation are strictly separated to prevent monolithic coupling.
+BreatheWise AI enforces strict physical and conceptual layer segregation. Business logic, mathematical compute, state management, I/O, and UI presentation are strictly separated to prevent monolithic coupling.
 
 ```text
 src/
@@ -80,7 +80,7 @@ The project is compiled under strict mode in `tsconfig.json`:
 
 ## 3. Linter Cleanliness (Oxlint Verification)
 
-VayuGuard AI is validated using **Oxlint v1.94.0** with strict configuration (`.oxlintrc.json`).
+BreatheWise AI is validated using **Oxlint v1.94.0** with strict configuration (`.oxlintrc.json`).
 
 ```bash
 $ npm run lint

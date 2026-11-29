@@ -1,8 +1,8 @@
-# 🛡️ VayuGuard AI — Urban Air Quality & Smog Public Health Assistant
+# 🛡️ BreatheWise AI — Urban Air Quality & Smog Public Health Assistant
 
 ## Empowering vulnerable families and urban communities to navigate winter smog inversions through GenAI routines, low-cost IAQ hacks, and clean-corridor transit planning.
 
-VayuGuard AI is an enterprise-grade public health and environmental resilience platform engineered to protect urban citizens during severe winter smog episodes and industrial stagnation events. By combining real-time multi-pollutant telemetry (PM2.5, PM10, NO2, CO, O3), meteorological boundary layer inversion modeling, server-side Google Gemini intelligence, Dijkstra clean-corridor pathfinding, room-by-room CADR optimization, and collective community action pledges, VayuGuard AI empowers households to dramatically minimize airborne particulate inhalation and carbon footprints.
+BreatheWise AI is an enterprise-grade public health and environmental resilience platform engineered to protect urban citizens during severe winter smog episodes and industrial stagnation events. By combining real-time multi-pollutant telemetry (PM2.5, PM10, NO2, CO, O3), meteorological boundary layer inversion modeling, server-side Google Gemini intelligence, Dijkstra clean-corridor pathfinding, room-by-room CADR optimization, and collective community action pledges, BreatheWise AI empowers households to dramatically minimize airborne particulate inhalation and carbon footprints.
 
 ---
 
@@ -94,7 +94,7 @@ Standard weather and air apps report static citywide AQI numbers without explain
 ## 2. Approach and Logic
 
 ### Overall Implementation Approach
-VayuGuard AI is structured as a decoupled full-stack platform:
+BreatheWise AI is structured as a decoupled full-stack platform:
 - **Client Layer:** Ultra-lightweight React 19 application using Tailwind CSS v4, custom native SVG visualizers (zero external charting libraries), and accessible twin representation.
 - **Pure Compute Layer (`src/lib/aqiCompute.ts`):** 100% deterministic, side-effect-free algorithms for EPA sub-indexes, CADR mass balance equations, and Dijkstra route optimization.
 - **Defensive Backend Gateway (`server.ts`):** Express 5 server enforcing zero-trust perimeter defenses, 15 KB JSON caps, rate limiting (30 req/min), type guards, SHA-256 LRU response caching (<10ms), and server-side Google Gemini execution.
@@ -181,8 +181,8 @@ VayuGuard AI is structured as a decoupled full-stack platform:
 
 ```bash
 # Clone the repository
-git clone https://github.com/[user]/vayuguard-ai.git
-cd vayuguard-ai
+git clone https://github.com/[user]/breathewise-ai.git
+cd breathewise-ai
 
 # Install dependencies
 npm install

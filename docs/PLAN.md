@@ -1,7 +1,7 @@
-# VayuGuard AI - Implementation Plan & Engineering Specifications
+# BreatheWise AI - Implementation Plan & Engineering Specifications
 
 ## 1. Executive Summary
-VayuGuard AI is an intelligent urban air quality and smog public health assistant designed for high-density metropolitan areas vulnerable to winter temperature inversions, particulate matter accumulation, and traffic emissions.
+BreatheWise AI is an intelligent urban air quality and smog public health assistant designed for high-density metropolitan areas vulnerable to winter temperature inversions, particulate matter accumulation, and traffic emissions.
 
 ## 2. Core Feature Pillars
 1. **Hyperlocal Air Quality & Inversion Telemetry**:

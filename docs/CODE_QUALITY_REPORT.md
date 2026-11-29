@@ -1,4 +1,4 @@
-# VayuGuard AI Code Quality Audit Report
+# BreatheWise AI Code Quality Audit Report
 
 **Evaluation Pillar: Code Quality (Target: 100/100)**  
 **Audit Status: Fully Compliant with Zero Warnings**

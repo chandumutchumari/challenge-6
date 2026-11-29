@@ -34,7 +34,7 @@ export const Header = memo(function Header() {
 
   return (
     <header
-      aria-label="VayuGuard AI application header"
+      aria-label="BreatheWise AI application header"
       className="sticky top-0 z-40 bg-[#020817]/95 backdrop-blur-md border-b border-slate-800"
     >
       <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
@@ -46,7 +46,7 @@ export const Header = memo(function Header() {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-base font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-teal-300 tracking-tight">
-                {t.appTitle || 'VayuGuard AI'}
+                {t.appTitle || 'BreatheWise AI'}
               </span>
               <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-950 text-teal-400 border border-teal-500/30">
                 <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" aria-hidden="true" />
