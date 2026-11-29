@@ -40,8 +40,21 @@ export const Header = memo(function Header() {
       <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
         {/* Brand Logo & Telemetry Indicator */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-teal-500 to-emerald-600 flex items-center justify-center text-xl shadow-lg shadow-cyan-950/50">
-            🌬️
+          <div className="w-10 h-10 rounded-xl bg-[#030c1e] border border-cyan-500/40 p-1 flex items-center justify-center shadow-lg shadow-cyan-950/60 group hover:border-cyan-400 transition-colors">
+            <svg viewBox="0 0 48 48" className="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="BreatheWise AI Logo">
+              <defs>
+                <linearGradient id="header-bw-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#06b6d4" />
+                  <stop offset="50%" stopColor="#14b8a6" />
+                  <stop offset="100%" stopColor="#10b981" />
+                </linearGradient>
+              </defs>
+              <path d="M12 24c0-4.4 3.6-8 8-8h10c3.3 0 6 2.7 6 6s-2.7 6-6 6H14" stroke="url(#header-bw-grad)" strokeWidth="3.5" strokeLinecap="round" />
+              <path d="M10 32c0-3.3 2.7-6 6-6h18c2.2 0 4 1.8 4 4s-1.8 4-4 4H12" stroke="#22d3ee" strokeWidth="3" strokeLinecap="round" />
+              <path d="M16 16c0-2.2 1.8-4 4-4h8c1.7 0 3 1.3 3 3s-1.3 3-3 3H18" stroke="#34d399" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="34" cy="18" r="2.5" fill="#38bdf8" />
+              <circle cx="38" cy="30" r="2" fill="#10b981" />
+            </svg>
           </div>
           <div>
             <div className="flex items-center gap-2">
